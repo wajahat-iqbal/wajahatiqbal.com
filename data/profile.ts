@@ -8,6 +8,7 @@ export const site = {
   links: {
     linkedin: 'https://www.linkedin.com/in/wajahatiqbalwaji/',
     github: 'https://github.com/wajahat-iqbal',
+    medium: 'https://medium.com/@wajahatiqbalwaji',
   },
 }
 
@@ -99,9 +100,10 @@ export const certifications = [
 ]
 
 export const writing = [
-  { title: 'Building a Production-Level Elasticsearch Cluster: A Comprehensive Guide', where: 'Medium', date: 'Dec 2024' },
-  { title: 'Kotlin Serialization with Polymorphic Types: A Comprehensive Guide', where: 'Medium', date: 'Sep 2023' },
-  { title: 'Null Safety with Kotlin', where: 'LinkedIn', date: '' },
+  { title: 'Building a Production-Level Elasticsearch Cluster: A Comprehensive Guide', where: 'Medium', date: 'Dec 2024', url: 'https://medium.com/@wajahatiqbalwaji/creating-production-elasticsearch-3-node-cluster-63d8a01c9f94' },
+  { title: 'Kotlin Serialization with Polymorphic Types: A Comprehensive Guide', where: 'Medium', date: 'Sep 2023', url: 'https://medium.com/@wajahatiqbalwaji/dynamic-content-delivery-with-polymorphic-types-a-comprehensive-guide-c519ffaac6be' },
+  { title: 'Mastering Null Safety with Kotlin: Cleaner, Safer Code', where: 'Medium', date: 'Apr 2022', url: 'https://medium.com/@wajahatiqbalwaji/null-safety-with-kotlin-5d9515076128' },
+  { title: 'Injecting Repository in ViewModel using Hilt', where: 'Medium', date: 'Apr 2022', url: 'https://medium.com/@wajahatiqbalwaji/injecting-repository-in-viewmodel-using-hilt-5a227d772fd4' },
 ]
 
 export const quotes = [

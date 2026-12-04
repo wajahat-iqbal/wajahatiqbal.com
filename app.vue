@@ -20,7 +20,7 @@ useHead({
       alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
       address: { '@type': 'PostalAddress', addressLocality: 'Rawalpindi', addressCountry: 'PK' },
       knowsAbout: stack,
-      sameAs: [site.links.linkedin, site.links.github],
+      sameAs: [site.links.linkedin, site.links.github, site.links.medium],
     }),
   }],
 })
@@ -107,11 +107,11 @@ const year = new Date().getFullYear()
       </section>
 
       <section id="writing" class="section">
-        <h2 class="label"><b>04</b> Writing</h2>
+        <h2 class="label"><b>04</b> Writing · <a :href="site.links.medium" target="_blank" rel="noopener me" class="more">All on Medium ↗</a></h2>
         <ul class="writing">
           <li v-for="w in writing" :key="w.title">
-            <span class="w-title">{{ w.title }}</span>
-            <span class="w-meta">{{ w.where }}<template v-if="w.date"> · {{ w.date }}</template></span>
+            <a :href="w.url" target="_blank" rel="noopener" class="w-title">{{ w.title }} <span class="arrow">↗</span></a>
+            <span class="w-meta">{{ w.where }} · {{ w.date }}</span>
           </li>
         </ul>
       </section>
@@ -155,7 +155,8 @@ const year = new Date().getFullYear()
       <span>© {{ year }} {{ site.name }}</span>
       <span>
         <a :href="site.links.linkedin" target="_blank" rel="noopener me">LinkedIn</a> ·
-        <a :href="site.links.github" target="_blank" rel="noopener me">GitHub</a>
+        <a :href="site.links.github" target="_blank" rel="noopener me">GitHub</a> ·
+        <a :href="site.links.medium" target="_blank" rel="noopener me">Medium</a>
       </span>
     </footer>
   </div>
