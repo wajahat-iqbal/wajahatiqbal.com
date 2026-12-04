@@ -2,9 +2,11 @@ export const site = {
   url: 'https://wajahatiqbal.com',
   name: 'Wajahat Iqbal',
   role: 'Software Engineer',
-  tagline: 'Software Engineer building fast, scalable products across backend, web and mobile.',
+  company: 'LAAM',
   location: 'Rawalpindi, Pakistan',
   email: 'hello@wajahatiqbal.com',
+  // Set to '/portrait.jpg' once the photo is in public/
+  portrait: '',
   links: {
     linkedin: 'https://www.linkedin.com/in/wajahatiqbalwaji/',
     github: 'https://github.com/wajahat-iqbal',
@@ -12,91 +14,72 @@ export const site = {
   },
 }
 
-export const about = [
-  'I’m Wajahat Iqbal, a software engineer from Pakistan with 5 years of experience shipping products used by real customers — e-commerce, fintech and banking apps.',
-  'I work across the whole stack: backend services in Go and Python, web front-ends in Nuxt and TypeScript, and mobile apps with Kotlin Multiplatform. I care most about speed — fast APIs, fast pages, and fast delivery from idea to production.',
-]
-
-export const impact = [
-  { value: '<200ms', label: 'API latency, down from over 1s', where: 'Markaz' },
-  { value: '+300%', label: 'user capacity scaled while lowering ops cost', where: 'Markaz' },
-  { value: '50%', label: 'less manual work via automated content systems', where: 'Markaz' },
-  { value: 'LCP · CLS · TTFB', label: 'Core Web Vitals improved on a high-traffic store', where: 'LAAM' },
-]
-
-export const experience = [
-  {
-    company: 'LAAM Technologies',
-    roles: [{ title: 'Software Engineer', period: 'Feb 2025 — Present' }],
-    meta: 'Full-time · Remote',
-    points: [
-      'Owned Octane’s Content Management System and delivered full-stack features across Go, Python and TypeScript with PostgreSQL, Elasticsearch, Nuxt and GCP.',
-      'Improved Web Vitals (LCP, CLS, TTFB) through performance work, bundle reduction and edge-side rendering.',
-      'Built image delivery pipelines: dynamic resizing, CDN integration, lazy loading and modern formats.',
-      'Enhanced SSR performance and cut bundle size for faster page loads and better SEO.',
-      'Developed backend microservices, APIs and internal tools in Go and Python for the Octane architecture.',
-      'Own work end to end: requirements, design, implementation, deployment and monitoring.',
-    ],
-    stack: ['Go', 'Python', 'TypeScript', 'Nuxt', 'PostgreSQL', 'Elasticsearch', 'GCP'],
-  },
-  {
-    company: 'Markaz Technologies (YC W22)',
-    roles: [
-      { title: 'Senior Software Engineer — Backend', period: 'Aug 2023 — Feb 2025' },
-      { title: 'Senior Software Engineer — Mobile', period: 'Jun 2023 — Aug 2023' },
-      { title: 'Software Engineer — Mobile', period: 'Oct 2022 — Jun 2023' },
-    ],
-    meta: 'Full-time · Islamabad',
-    points: [
-      'Led design and development of scalable backend systems with the product team.',
-      'Reduced API latency from over 1 second to under 200 ms with preloading strategies and database optimisation.',
-      'Built automated content-creation systems that cut manual workload by 50%.',
-      'Scaled user capacity by 300% while lowering operational cost through indexing and system design.',
-      'Built shared iOS and Android code with Kotlin Multiplatform — part of the mobile team behind the Markaz app featured by JetBrains as a Kotlin Multiplatform case study.',
-      'Mentored junior developers and drove knowledge sharing.',
-    ],
-    stack: ['AWS', 'Microservices', 'Python', 'Kotlin', 'KMM'],
-  },
-  {
-    company: 'Croem Pakistan',
-    roles: [
-      { title: 'Junior Software Developer', period: 'Jul 2022 — Oct 2022' },
-      { title: 'Associate Software Developer', period: 'Dec 2021 — Jul 2022' },
-    ],
-    meta: 'Full-time · Islamabad',
-    points: [
-      'Optimised the online traffic-ticket system (ATTT) and payment apps for the Government of Panama.',
-      'Developed Mi-Wallet, a microfinance banking app bringing Mi-CedulaD and CedulaD services together.',
-    ],
-    stack: ['Kotlin', 'KMM', 'Mobile', 'Payments'],
-  },
-]
-
-export const stack = [
-  'Go', 'Python', 'TypeScript', 'Nuxt', 'Vue', 'Node.js', 'Kotlin', 'KMM',
-  'PostgreSQL', 'Elasticsearch', 'GCP', 'AWS', 'Azure', 'Microservices', 'SSR', 'Web Vitals',
-]
-
-export const education = {
-  school: 'HITEC University',
-  degree: 'BS Computer Science',
-  period: '2017 — 2021',
-  notes: [
-    'Co-founded MoboTech — a student society running competitions and workshops on mobile, game and web development and IoT.',
-    'Started the HiGeeks society.',
-    'Event organiser, HITEC Olympiad 2018.',
+export const intro = {
+  headline: 'I own software end to end, from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
+  scope: ['System design', 'Cloud', 'Backend', 'Web', 'Mobile', 'Deploy & monitoring'],
+  bio: [
+    'I’m a software engineer at LAAM, where I work on Octane, the platform behind laam.com. I own its content management system and build backend services in Go and Python, taking each one from design through deployment and monitoring.',
+    'Before LAAM, I spent two and a half years at Markaz (YC W22). I started on the mobile team that shipped the Markaz app with Kotlin Multiplatform, later featured by JetBrains, then moved to lead backend design as the platform grew. I care less about what looks good in a demo and more about what still holds up under real load, years later.',
   ],
 }
 
-export const certifications = [
-  { name: 'SQL (Basic)', issuer: 'HackerRank', year: '2021' },
-  { name: 'Python (Basic)', issuer: 'HackerRank', year: '2021' },
-  { name: 'Python for Data Science', issuer: 'IBM', year: '2021' },
-  { name: 'Machine Learning with Python', issuer: 'IBM / Cognitive Class', year: '2021' },
-  { name: 'Data Science Foundations', issuer: 'IBM', year: '2021' },
-  { name: 'Introduction to Data Science', issuer: 'Cognitive Class', year: '2021' },
-  { name: 'Problem Solving (Basic)', issuer: 'HackerRank', year: '2020' },
-  { name: 'Flutter Development using Dart', issuer: 'The App Brewery', year: '2020' },
+export const proof = [
+  { label: 'Now', value: 'LAAM' },
+  { label: 'Previously', value: 'Markaz (YC W22)' },
+  { label: 'Featured by', value: 'JetBrains' },
+  { label: 'Experience', value: '5 years' },
+]
+
+export const caseStudies = [
+  {
+    company: 'Markaz',
+    title: 'Scaling user capacity by 300%',
+    body: 'As Markaz grew, the backend had to carry far more traffic without costs growing with it. I redesigned indexing and data access across core services, which let the platform serve 300% more users while lowering operational cost.',
+    result: '+300% capacity',
+  },
+  {
+    company: 'Markaz',
+    title: 'Core APIs from over 1 second to under 200 ms',
+    body: 'Response times were climbing as the catalogue grew. I reworked the critical paths with preloading strategies and query and database changes, so the APIs stayed responsive under load instead of degrading with scale.',
+    result: '>1s → <200ms',
+  },
+  {
+    company: 'LAAM',
+    title: 'Owning the CMS at the heart of Octane',
+    body: 'Octane is the platform behind laam.com, and its content management system decides what every shopper sees. I own it end to end, from requirements and design to deployment and monitoring, alongside Go and Python microservices and the SSR and image pipeline that serve a high-traffic store.',
+    result: 'End-to-end ownership',
+  },
+  {
+    company: 'Markaz',
+    title: 'One codebase for Android and iOS',
+    body: 'I was part of the small mobile team that bet on Kotlin Multiplatform in 2022, before it was mainstream. Shared business logic across both platforms meant one source of truth and fewer platform-specific bugs, and JetBrains later featured the Markaz app as a case study.',
+    result: 'Featured by JetBrains',
+  },
+]
+
+export const experience = [
+  { company: 'LAAM Technologies', role: 'Software Engineer', period: '2025 – now', note: 'Go, Python, TypeScript, Nuxt, PostgreSQL, Elasticsearch, GCP' },
+  { company: 'Markaz Technologies (YC W22)', role: 'Senior Software Engineer, Backend', period: '2023 – 2025', note: 'Led backend design, performance and mentoring' },
+  { company: 'Markaz Technologies (YC W22)', role: 'Software Engineer, Mobile', period: '2022 – 2023', note: 'Kotlin Multiplatform app for Android and iOS' },
+  { company: 'Croem Pakistan', role: 'Software Developer', period: '2021 – 2022', note: 'Mi-Wallet and traffic-ticket payment apps for the Government of Panama' },
+]
+
+export const stack = [
+  'Go', 'Python', 'TypeScript', 'Nuxt', 'Vue', 'Node.js', 'Kotlin', 'Kotlin Multiplatform',
+  'PostgreSQL', 'Elasticsearch', 'GCP', 'AWS', 'Azure', 'Microservices', 'Web performance',
+]
+
+export const quotes = [
+  {
+    text: 'His insights into system readiness and performance optimization were instrumental in helping us scale the platform effectively. He consistently demonstrated ownership, particularly of Octane’s Content Management System.',
+    name: 'Mahnoor Zaheer',
+    role: 'Backend Engineer, worked with Wajahat at LAAM',
+  },
+  {
+    text: 'One of the most diligent and hardworking developers I’ve met. His code is never a quick fix; rather he builds scalable, long-term solutions.',
+    name: 'Ayesha Dar',
+    role: 'Product Design Engineer, worked with Wajahat at Markaz',
+  },
 ]
 
 export const writing = [
@@ -106,15 +89,10 @@ export const writing = [
   { title: 'Injecting Repository in ViewModel using Hilt', where: 'Medium', date: 'Apr 2022', url: 'https://medium.com/@wajahatiqbalwaji/injecting-repository-in-viewmodel-using-hilt-5a227d772fd4' },
 ]
 
-export const quotes = [
-  {
-    text: 'His insights into system readiness and performance optimization were instrumental in helping us scale the platform effectively. He consistently demonstrated ownership, particularly of Octane’s Content Management System.',
-    name: 'Mahnoor Zaheer',
-    role: 'Backend Engineer — worked together at LAAM',
-  },
-  {
-    text: 'One of the most diligent and hardworking developers I’ve met. His code is never a quick fix; rather he builds scalable, long-term solutions.',
-    name: 'Ayesha Dar',
-    role: 'Product Design Engineer — worked together at Markaz',
-  },
+export const beyond = [
+  { title: 'How I started', body: 'I got into programming out of curiosity about hacking: wanting to know how systems work and how they break. I still design that way, by asking how something will fail before it ships.' },
+  { title: 'Teaching others', body: 'At HITEC University, where I studied computer science, I co-founded MoboTech and started HiGeeks, student societies that ran workshops and competitions in mobile, web and game development.' },
+  { title: 'Off the keyboard', body: 'Basketball, since my university days, is still how I switch off.' },
 ]
+
+export const education = { school: 'HITEC University', degree: 'BS Computer Science', period: '2017 – 2021' }

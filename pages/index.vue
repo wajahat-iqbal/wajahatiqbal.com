@@ -1,145 +1,148 @@
 <script setup lang="ts">
-import { site, about, impact, experience, stack, education, certifications, writing, quotes } from '~/data/profile'
+import { site, intro, proof, caseStudies, experience, stack, quotes, writing, beyond, education } from '~/data/profile'
 
-const title = `${site.name} — ${site.role}`
-const description = `${site.name} is a software engineer in ${site.location} working on backend, web and mobile with Go, Python, TypeScript, Nuxt and Kotlin. Currently at LAAM, previously Markaz (YC W22).`
+const title = `${site.name} | ${site.role} at ${site.company}`
+const description = `${site.name} is a software engineer in ${site.location} who owns software end to end, from system design and cloud to backend, web, mobile and deployment. Currently at LAAM, previously Markaz (YC W22).`
 
 useHead({
   title,
-  link: [{ rel: 'canonical', href: site.url }],
+  link: [{ rel: 'canonical', href: `${site.url}/` }],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: site.name,
-      url: site.url,
-      email: `mailto:${site.email}`,
-      jobTitle: site.role,
-      worksFor: { '@type': 'Organization', name: 'LAAM Technologies', url: 'https://laam.com' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-      address: { '@type': 'PostalAddress', addressLocality: 'Rawalpindi', addressCountry: 'PK' },
-      knowsAbout: stack,
-      sameAs: [site.links.linkedin, site.links.github, site.links.medium],
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: site.name,
+        url: site.url,
+        email: `mailto:${site.email}`,
+        jobTitle: site.role,
+        ...(site.portrait ? { image: `${site.url}${site.portrait}` } : {}),
+        worksFor: { '@type': 'Organization', name: 'LAAM Technologies', url: 'https://laam.com' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
+        address: { '@type': 'PostalAddress', addressLocality: 'Rawalpindi', addressCountry: 'PK' },
+        knowsAbout: stack,
+        sameAs: [site.links.linkedin, site.links.github, site.links.medium],
+      },
     }),
   }],
 })
 
-useSeoMeta({
-  description,
-  ogTitle: title,
-  ogDescription: description,
-  ogUrl: site.url,
-  ogType: 'profile',
-  twitterCard: 'summary',
-})
+useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/`, ogType: 'profile', twitterCard: 'summary' })
 
+const initials = site.name.split(' ').map((w) => w[0]).join('')
 </script>
 
 <template>
-  <div>
-
-    <header id="top" class="hero">
-      <p class="eyebrow">{{ site.role }} · {{ site.location }}</p>
-      <h1 class="name">
-        <span>Wajahat</span>
-        <span class="outline">Iqbal</span>
-      </h1>
-      <p class="tagline">{{ site.tagline }}</p>
-      <div class="hero-cta">
-        <a :href="`mailto:${site.email}`" class="btn">Get in touch →</a>
-        <a :href="site.links.linkedin" target="_blank" rel="noopener me" class="btn ghost">LinkedIn</a>
-        <a :href="site.links.github" target="_blank" rel="noopener me" class="btn ghost">GitHub</a>
-      </div>
-    </header>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="track">
-        <span v-for="n in 2" :key="n">
-          <template v-for="s in stack" :key="s + n">{{ s }} <i>✦</i> </template>
-        </span>
-      </div>
-    </div>
-
-    <main>
-      <section class="section about">
-        <h2 class="label"><b>01</b> About</h2>
-        <div class="about-text">
-          <p v-for="p in about" :key="p">{{ p }}</p>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="label"><b>02</b> Impact</h2>
-        <div class="impact">
-          <div v-for="i in impact" :key="i.label" class="stat">
-            <div class="stat-value">{{ i.value }}</div>
-            <div class="stat-label">{{ i.label }}</div>
-            <div class="stat-where">{{ i.where }}</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="work" class="section">
-        <h2 class="label"><b>03</b> Experience</h2>
-        <article v-for="job in experience" :key="job.company" class="job">
-          <div class="job-head">
-            <h3>{{ job.company }}</h3>
-            <span class="meta">{{ job.meta }}</span>
-          </div>
-          <ul class="roles">
-            <li v-for="r in job.roles" :key="r.title"><strong>{{ r.title }}</strong><span>{{ r.period }}</span></li>
-          </ul>
-          <ul class="points">
-            <li v-for="p in job.points" :key="p">{{ p }}</li>
-          </ul>
-          <div class="tags"><span v-for="t in job.stack" :key="t">{{ t }}</span></div>
-        </article>
-      </section>
-
-      <section id="writing" class="section">
-        <h2 class="label"><b>04</b> Writing · <NuxtLink to="/blog" class="more">All writing →</NuxtLink></h2>
-        <ul class="writing">
-          <li v-for="w in writing" :key="w.title">
-            <a :href="w.url" target="_blank" rel="noopener" class="w-title">{{ w.title }} <span class="arrow">↗</span></a>
-            <span class="w-meta">{{ w.where }} · {{ w.date }}</span>
-          </li>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">{{ site.role }} at {{ site.company }} · {{ site.location }}</p>
+        <h1 class="name">{{ site.name }}</h1>
+        <p class="headline">{{ intro.headline }}</p>
+        <ul class="scope" aria-label="What I own">
+          <li v-for="item in intro.scope" :key="item">{{ item }}</li>
         </ul>
-      </section>
-
-      <section class="section">
-        <h2 class="label"><b>05</b> Kind words</h2>
-        <div class="quotes">
-          <figure v-for="q in quotes" :key="q.name" class="quote">
-            <blockquote>“{{ q.text }}”</blockquote>
-            <figcaption><strong>{{ q.name }}</strong> — {{ q.role }}</figcaption>
-          </figure>
+        <div class="bio">
+          <p v-for="p in intro.bio" :key="p">{{ p }}</p>
         </div>
-      </section>
+        <div class="actions">
+          <a :href="`mailto:${site.email}`" class="btn">Get in touch</a>
+          <a :href="site.links.linkedin" target="_blank" rel="noopener me" class="link">LinkedIn ↗</a>
+          <a :href="site.links.github" target="_blank" rel="noopener me" class="link">GitHub ↗</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img v-if="site.portrait" :src="site.portrait" :alt="`Portrait of ${site.name}`" width="520" height="640">
+        <div v-else class="monogram" aria-hidden="true">{{ initials }}</div>
+      </figure>
+    </section>
 
-      <section class="section">
-        <h2 class="label"><b>06</b> Education & certifications</h2>
-        <div class="edu">
+    <dl class="proof">
+      <div v-for="p in proof" :key="p.label">
+        <dt>{{ p.label }}</dt>
+        <dd>{{ p.value }}</dd>
+      </div>
+    </dl>
+
+    <section id="work" class="section">
+      <header class="section-head">
+        <h2>Selected work</h2>
+        <p>Problems I’ve owned, and what changed because of them.</p>
+      </header>
+      <div class="cases">
+        <article v-for="c in caseStudies" :key="c.title" class="case">
+          <p class="case-meta">{{ c.company }}</p>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.body }}</p>
+          <p class="case-result">{{ c.result }}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header class="section-head">
+        <h2>Experience</h2>
+      </header>
+      <ol class="timeline">
+        <li v-for="e in experience" :key="e.role + e.period">
+          <span class="period">{{ e.period }}</span>
           <div>
-            <h3>{{ education.school }}</h3>
-            <p class="meta">{{ education.degree }} · {{ education.period }}</p>
-            <ul class="points">
-              <li v-for="n in education.notes" :key="n">{{ n }}</li>
-            </ul>
+            <p class="role">{{ e.role }}, <span>{{ e.company }}</span></p>
+            <p class="note">{{ e.note }}</p>
           </div>
-          <ul class="certs">
-            <li v-for="c in certifications" :key="c.name">
-              <span>{{ c.name }}</span><span class="meta">{{ c.issuer }} · {{ c.year }}</span>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </li>
+        <li>
+          <span class="period">{{ education.period }}</span>
+          <div>
+            <p class="role">{{ education.degree }}, <span>{{ education.school }}</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-      <section id="contact" class="section contact">
-        <h2 class="label"><b>07</b> Contact</h2>
-        <p class="contact-big">Let’s build something <em>fast</em>.</p>
-        <a :href="`mailto:${site.email}`" class="contact-mail">{{ site.email }}</a>
-      </section>
-    </main>
-  </div>
+    <section class="section">
+      <header class="section-head">
+        <h2>What colleagues say</h2>
+      </header>
+      <div class="quotes">
+        <figure v-for="q in quotes" :key="q.name" class="quote">
+          <blockquote>“{{ q.text }}”</blockquote>
+          <figcaption><strong>{{ q.name }}</strong><span>{{ q.role }}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="writing" class="section split">
+      <header class="section-head">
+        <h2>Writing</h2>
+        <NuxtLink to="/blog" class="link">All writing →</NuxtLink>
+      </header>
+      <ul class="list">
+        <li v-for="w in writing" :key="w.url">
+          <a :href="w.url" target="_blank" rel="noopener">{{ w.title }}</a>
+          <span>{{ w.date }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <header class="section-head">
+        <h2>Beyond work</h2>
+      </header>
+      <div class="beyond">
+        <div v-for="b in beyond" :key="b.title">
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.body }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let’s talk.</h2>
+      <p>I’m always happy to talk about backend architecture, scaling problems, or a role where I can own both. Email is the best way to reach me.</p>
+      <a :href="`mailto:${site.email}`" class="contact-mail">{{ site.email }}</a>
+    </section>
+  </main>
 </template>

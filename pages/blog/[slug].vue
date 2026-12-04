@@ -8,7 +8,7 @@ if (!post) throw createError({ statusCode: 404, statusMessage: 'Post not found',
 
 const url = `${site.url}/blog/${post.slug}`
 useHead({
-  title: `${post.title} — ${site.name}`,
+  title: `${post.title} | ${site.name}`,
   link: [{ rel: 'canonical', href: url }],
   script: [{
     type: 'application/ld+json',
@@ -27,10 +27,10 @@ useSeoMeta({ description: post.description, ogTitle: post.title, ogDescription: 
 </script>
 
 <template>
-  <main class="post">
-    <NuxtLink to="/blog" class="eyebrow back">← All posts</NuxtLink>
-    <h1 class="post-title">{{ post!.title }}</h1>
-    <p class="eyebrow">{{ formatDate(post!.date) }} · {{ site.name }}</p>
+  <main class="page-narrow">
+    <NuxtLink to="/blog" class="kicker back">← All writing</NuxtLink>
+    <h1 class="page-title">{{ post!.title }}</h1>
+    <p class="kicker">{{ formatDate(post!.date) }} · {{ site.name }}</p>
     <article class="prose" v-html="post!.html" />
   </main>
 </template>
