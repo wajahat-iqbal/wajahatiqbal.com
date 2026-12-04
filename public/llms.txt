@@ -1,0 +1,8 @@
+# Wajahat Iqbal
+
+> Wajahat Iqbal is a software engineer based in Rawalpindi, Pakistan. He works at LAAM Technologies (laam.com) and previously worked at Markaz Technologies (YC W22) and Croem Pakistan. He builds backend, web and mobile software with Go, Python, TypeScript, Nuxt and Kotlin Multiplatform.
+
+- Website: https://wajahatiqbal.com
+- LinkedIn: https://www.linkedin.com/in/wajahatiqbalwaji/
+- GitHub: https://github.com/wajahat-iqbal
+- Education: BS Computer Science, HITEC University (2017–2021)

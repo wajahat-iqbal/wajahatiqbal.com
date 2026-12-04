@@ -1,0 +1,100 @@
+:root {
+  --bg: #0c0c0e;
+  --ink: #f2efe8;
+  --muted: #9a978f;
+  --line: #26262b;
+  --accent: #d7ff3c;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--display); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: var(--bg); }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+.logo { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.logo span, .label b, em { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; align-items: center; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-links a:hover { color: var(--accent); }
+.pill { border: 1px solid var(--ink); border-radius: 999px; padding: 8px 16px; }
+.pill:hover { background: var(--accent); border-color: var(--accent); color: var(--bg) !important; }
+
+.hero { padding: clamp(60px, 12vh, 140px) 0 80px; }
+.eyebrow, .label, .meta, .stat-where, .w-meta { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.name { font-size: clamp(64px, 15vw, 210px); line-height: 0.88; letter-spacing: -0.05em; font-weight: 700; margin: 24px 0 36px; display: flex; flex-direction: column; }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.tagline { font-size: clamp(20px, 2.4vw, 28px); max-width: 720px; line-height: 1.35; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.btn { background: var(--accent); color: var(--bg); font-weight: 700; padding: 14px 26px; border-radius: 999px; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; margin: 0 calc(-1 * clamp(20px, 5vw, 48px)); background: var(--accent); color: var(--bg); }
+.track { display: flex; width: max-content; animation: scroll 40s linear infinite; font-size: 22px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.track span { padding-right: 16px; }
+.track i { font-style: normal; margin: 0 14px; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+.section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+.label { margin-bottom: 48px; }
+.label b { margin-right: 12px; }
+
+.about-text p { font-size: clamp(22px, 3vw, 34px); line-height: 1.3; letter-spacing: -0.015em; max-width: 960px; }
+.about-text p + p { margin-top: 24px; color: var(--muted); }
+
+.impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.stat { background: var(--bg); padding: 36px 28px; transition: background .25s; }
+.stat:hover { background: #15151a; }
+.stat-value { font-size: clamp(34px, 4vw, 52px); font-weight: 700; letter-spacing: -0.04em; color: var(--accent); line-height: 1.05; }
+.stat-label { margin: 14px 0 10px; }
+
+.job { padding: 40px 0; border-top: 1px solid var(--line); }
+.job:first-of-type { border-top: 0; padding-top: 0; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.job h3, .edu h3 { font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.1; }
+.roles { list-style: none; margin: 16px 0 20px; }
+.roles li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 6px 0; }
+.roles span { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.points { list-style: none; color: #cfccc4; }
+.points li { padding-left: 24px; position: relative; margin: 8px 0; }
+.points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.tags span { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--muted); }
+
+.writing { list-style: none; }
+.writing li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid var(--line); }
+.w-title { font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.01em; }
+
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.quote { border: 1px solid var(--line); padding: 32px; border-radius: 20px; }
+.quote blockquote { font-size: 20px; line-height: 1.45; }
+.quote figcaption { margin-top: 20px; color: var(--muted); font-size: 15px; }
+.quote strong { color: var(--ink); }
+
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.edu .meta { margin: 12px 0 16px; }
+.certs { list-style: none; }
+.certs li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid var(--line); }
+
+.contact { border-bottom: 0; }
+.contact-big { font-size: clamp(44px, 8vw, 110px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.contact-mail { display: inline-block; margin-top: 36px; font-size: clamp(22px, 3vw, 36px); border-bottom: 3px solid var(--accent); }
+.contact-mail:hover { color: var(--accent); }
+
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 32px 0 48px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.footer a:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .edu { grid-template-columns: 1fr; }
+  .nav-links a:not(.pill) { display: none; }
+  .section { padding: 72px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  html { scroll-behavior: auto; }
+}
