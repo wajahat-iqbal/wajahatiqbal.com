@@ -2,7 +2,6 @@ export const site = {
   url: 'https://wajahatiqbal.com',
   name: 'Wajahat Iqbal',
   role: 'Software Engineer',
-  position: 'Lane Lead',
   company: 'LAAM',
   location: 'Rawalpindi, Pakistan',
   email: 'hello@wajahatiqbal.com',
@@ -23,7 +22,7 @@ export const intro = {
     after: ', from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
   },
   bio: [
-    'I’m a lane lead at LAAM, where I currently work on LAAM Creators (creators.laam.com). Before that I worked on Octane, the platform behind laam.com, and owned its content management system. In both, I take the work from system design through backend, web and mobile to running it in production.',
+    'I’m a software engineer at LAAM, where I currently work on LAAM Creators (creators.laam.com). Before that I worked on Octane, the platform behind laam.com, and owned its content management system. In both, I take the work from system design through backend, web and mobile to running it in production.',
     'Before LAAM, I spent two and a half years at Markaz (YC W22). I started on the mobile team that shipped the Markaz app with Kotlin Multiplatform, later featured by JetBrains, then moved to lead backend design as the platform grew. I care less about what looks good in a demo and more about what still holds up under real load, years later.',
   ],
 }
@@ -72,7 +71,7 @@ export const caseStudies = [
 ]
 
 export const experience = [
-  { company: 'LAAM Technologies', role: 'Lane Lead', period: '2025 – now', note: 'LAAM Creators; previously the Octane platform and its CMS' },
+  { company: 'LAAM Technologies', role: 'Software Engineer', period: '2025 – now', note: 'LAAM Creators; previously the Octane platform and its CMS' },
   { company: 'Markaz Technologies (YC W22)', role: 'Senior Software Engineer, Backend', period: '2023 – 2025', note: 'Led backend design, performance and mentoring' },
   { company: 'Markaz Technologies (YC W22)', role: 'Software Engineer, Mobile', period: '2022 – 2023', note: 'Kotlin Multiplatform app for Android and iOS' },
   { company: 'Croem Pakistan', role: 'Software Developer', period: '2021 – 2022', note: 'Mi-Wallet and traffic-ticket payment apps for the Government of Panama' },

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { site, intro, pipeline, proof, caseStudies, experience, stack, quotes, writing, beyond, education } from '~/data/profile'
 
-const title = `${site.name} | ${site.role}, ${site.position} at ${site.company}`
-const description = `${site.name} is a software engineer and ${site.position.toLowerCase()} at LAAM, based in ${site.location}. He owns software end to end, from system design and cloud to backend, web, mobile and deployment. Previously Markaz (YC W22).`
+const title = `${site.name} | ${site.role} at ${site.company}`
+const description = `${site.name} is a software engineer at LAAM, based in ${site.location}. He owns software end to end, from system design and cloud to backend, web, mobile and deployment. Previously Markaz (YC W22).`
 
 useHead({
   title,
@@ -17,7 +17,7 @@ useHead({
         name: site.name,
         url: site.url,
         email: `mailto:${site.email}`,
-        jobTitle: site.position,
+        jobTitle: site.role,
         ...(site.portrait ? { image: `${site.url}${site.portrait}` } : {}),
         worksFor: { '@type': 'Organization', name: 'LAAM Technologies', url: 'https://laam.com' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
@@ -38,7 +38,7 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
   <main>
     <section class="hero">
       <div class="hero-text">
-        <p class="kicker">{{ site.position }} at {{ site.company }} · {{ site.location }}</p>
+        <p class="kicker">{{ site.role }} at {{ site.company }} · {{ site.location }}</p>
         <h1 class="name">{{ site.name }}</h1>
         <p class="tagline">{{ intro.tagline }}</p>
         <p class="headline">{{ intro.headline.before }}<em>{{ intro.headline.emphasis }}</em>{{ intro.headline.after }}</p>
