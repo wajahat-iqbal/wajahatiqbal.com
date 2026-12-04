@@ -20,6 +20,8 @@ h1, h2, h3 { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; line-
 .muted { color: var(--muted); }
 
 .page { max-width: 980px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px); }
+.page > *:not(.tech-float) { position: relative; z-index: 1; }
+main > section { position: relative; z-index: 1; }
 
 /* Nav */
 .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }

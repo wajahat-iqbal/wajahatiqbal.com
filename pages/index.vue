@@ -50,6 +50,7 @@ const years = Math.floor(totalMonths / 12)
 
 <template>
   <main>
+    <ClientOnly><TechFloat /></ClientOnly>
     <section class="hero">
       <div class="status-pill"><span class="dot" aria-hidden="true" />{{ site.status }}</div>
       <div class="hero-grid">
