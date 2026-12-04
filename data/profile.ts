@@ -15,13 +15,25 @@ export const site = {
 }
 
 export const intro = {
-  headline: 'I own software end to end, from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
-  scope: ['System design', 'Cloud', 'Backend', 'Web', 'Mobile', 'Deploy & monitoring'],
+  headline: {
+    before: 'I own software ',
+    emphasis: 'end to end',
+    after: ', from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
+  },
   bio: [
     'I’m a software engineer at LAAM, where I work on Octane, the platform behind laam.com. I own its content management system and build backend services in Go and Python, taking each one from design through deployment and monitoring.',
     'Before LAAM, I spent two and a half years at Markaz (YC W22). I started on the mobile team that shipped the Markaz app with Kotlin Multiplatform, later featured by JetBrains, then moved to lead backend design as the platform grew. I care less about what looks good in a demo and more about what still holds up under real load, years later.',
   ],
 }
+
+export const pipeline = [
+  { step: 'System design', detail: 'Service boundaries, data models, how things fail' },
+  { step: 'Cloud', detail: 'GCP, AWS and Azure infrastructure' },
+  { step: 'Backend', detail: 'Go and Python microservices and APIs' },
+  { step: 'Data & search', detail: 'PostgreSQL, MongoDB, production Elasticsearch' },
+  { step: 'Web & mobile', detail: 'Nuxt SSR, Kotlin Multiplatform apps' },
+  { step: 'Deploy & monitor', detail: 'Shipping to production and watching it run' },
+]
 
 export const proof = [
   { label: 'Now', value: 'LAAM' },
@@ -33,13 +45,13 @@ export const proof = [
 export const caseStudies = [
   {
     company: 'Markaz',
-    title: 'Scaling user capacity by 300%',
+    title: 'Growing the platform without growing the bill',
     body: 'As Markaz grew, the backend had to carry far more traffic without costs growing with it. I redesigned indexing and data access across core services, which let the platform serve 300% more users while lowering operational cost.',
     result: '+300% capacity',
   },
   {
     company: 'Markaz',
-    title: 'Core APIs from over 1 second to under 200 ms',
+    title: 'Keeping core APIs responsive as load grew',
     body: 'Response times were climbing as the catalogue grew. I reworked the critical paths with preloading strategies and query and database changes, so the APIs stayed responsive under load instead of degrading with scale.',
     result: '>1s → <200ms',
   },

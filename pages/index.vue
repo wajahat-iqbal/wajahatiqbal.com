@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site, intro, proof, caseStudies, experience, stack, quotes, writing, beyond, education } from '~/data/profile'
+import { site, intro, pipeline, proof, caseStudies, experience, stack, quotes, writing, beyond, education } from '~/data/profile'
 
 const title = `${site.name} | ${site.role} at ${site.company}`
 const description = `${site.name} is a software engineer in ${site.location} who owns software end to end, from system design and cloud to backend, web, mobile and deployment. Currently at LAAM, previously Markaz (YC W22).`
@@ -40,10 +40,7 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
       <div class="hero-text">
         <p class="kicker">{{ site.role }} at {{ site.company }} · {{ site.location }}</p>
         <h1 class="name">{{ site.name }}</h1>
-        <p class="headline">{{ intro.headline }}</p>
-        <ul class="scope" aria-label="What I own">
-          <li v-for="item in intro.scope" :key="item">{{ item }}</li>
-        </ul>
+        <p class="headline">{{ intro.headline.before }}<em>{{ intro.headline.emphasis }}</em>{{ intro.headline.after }}</p>
         <div class="bio">
           <p v-for="p in intro.bio" :key="p">{{ p }}</p>
         </div>
@@ -57,6 +54,20 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
         <img v-if="site.portrait" :src="site.portrait" :alt="`Portrait of ${site.name}`" width="520" height="640">
         <div v-else class="monogram" aria-hidden="true">{{ initials }}</div>
       </figure>
+    </section>
+
+    <section class="ownership" aria-labelledby="ownership-title">
+      <div class="ownership-inner">
+        <p class="kicker light">How I work</p>
+        <h2 id="ownership-title">One owner, from the first diagram to production.</h2>
+        <ol class="pipeline">
+          <li v-for="(p, i) in pipeline" :key="p.step" :style="{ '--i': i }">
+            <span class="node" aria-hidden="true" />
+            <h3>{{ p.step }}</h3>
+            <p>{{ p.detail }}</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <dl class="proof">
@@ -73,10 +84,10 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
       </header>
       <div class="cases">
         <article v-for="c in caseStudies" :key="c.title" class="case">
+          <p class="case-result">{{ c.result }}</p>
           <p class="case-meta">{{ c.company }}</p>
           <h3>{{ c.title }}</h3>
           <p>{{ c.body }}</p>
-          <p class="case-result">{{ c.result }}</p>
         </article>
       </div>
     </section>
