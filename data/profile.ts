@@ -2,7 +2,7 @@ export const site = {
   url: 'https://wajahatiqbal.com',
   name: 'Wajahat Iqbal',
   role: 'Software Engineer',
-  position: 'Creators Lane Lead',
+  position: 'Lane Lead',
   company: 'LAAM',
   location: 'Rawalpindi, Pakistan',
   email: 'hello@wajahatiqbal.com',
@@ -23,7 +23,7 @@ export const intro = {
     after: ', from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
   },
   bio: [
-    'I lead the Creators lane at LAAM, where I’m building LAAM Creators (creators.laam.com), a new platform for creators to share LAAM products and earn from the sales they drive. I own it end to end: system design, backend, web and mobile apps, and how it runs in production. Before this, I worked on Octane, the platform behind laam.com, and owned its content management system.',
+    'I’m a lane lead at LAAM, where I currently work on LAAM Creators (creators.laam.com). Before that I worked on Octane, the platform behind laam.com, and owned its content management system. In both, I take the work from system design through backend, web and mobile to running it in production.',
     'Before LAAM, I spent two and a half years at Markaz (YC W22). I started on the mobile team that shipped the Markaz app with Kotlin Multiplatform, later featured by JetBrains, then moved to lead backend design as the platform grew. I care less about what looks good in a demo and more about what still holds up under real load, years later.',
   ],
 }
@@ -38,19 +38,13 @@ export const pipeline = [
 ]
 
 export const proof = [
-  { label: 'Now', value: 'Creators Lane Lead, LAAM' },
+  { label: 'Now', value: 'LAAM' },
   { label: 'Previously', value: 'Markaz (YC W22)' },
   { label: 'Featured by', value: 'JetBrains' },
   { label: 'Experience', value: '5 years' },
 ]
 
 export const caseStudies = [
-  {
-    company: 'LAAM',
-    title: 'Building LAAM Creators from the ground up',
-    body: 'I lead the lane building creators.laam.com, a new platform where creators share LAAM products and earn from what they sell. I own it from the first system design through the backend, the web and mobile apps, and running it in production.',
-    result: 'Zero to launch',
-  },
   {
     company: 'Markaz',
     title: 'Growing the platform without growing the bill',
@@ -64,6 +58,12 @@ export const caseStudies = [
     result: '>1s → <200ms',
   },
   {
+    company: 'LAAM',
+    title: 'Owning the CMS at the heart of Octane',
+    body: 'Octane is the platform behind laam.com, and its content management system decides what every shopper sees. I owned it end to end, from requirements and design to deployment and monitoring, alongside Go and Python microservices and the SSR and image pipeline that serve a high-traffic store.',
+    result: 'End-to-end ownership',
+  },
+  {
     company: 'Markaz',
     title: 'One codebase for Android and iOS',
     body: 'I was part of the small mobile team that bet on Kotlin Multiplatform in 2022, before it was mainstream. Shared business logic across both platforms meant one source of truth and fewer platform-specific bugs, and JetBrains later featured the Markaz app as a case study.',
@@ -72,7 +72,7 @@ export const caseStudies = [
 ]
 
 export const experience = [
-  { company: 'LAAM Technologies', role: 'Creators Lane Lead', period: '2025 – now', note: 'Leading LAAM Creators (creators.laam.com); previously owned the CMS of Octane, the platform behind laam.com' },
+  { company: 'LAAM Technologies', role: 'Lane Lead', period: '2025 – now', note: 'LAAM Creators; previously the Octane platform and its CMS' },
   { company: 'Markaz Technologies (YC W22)', role: 'Senior Software Engineer, Backend', period: '2023 – 2025', note: 'Led backend design, performance and mentoring' },
   { company: 'Markaz Technologies (YC W22)', role: 'Software Engineer, Mobile', period: '2022 – 2023', note: 'Kotlin Multiplatform app for Android and iOS' },
   { company: 'Croem Pakistan', role: 'Software Developer', period: '2021 – 2022', note: 'Mi-Wallet and traffic-ticket payment apps for the Government of Panama' },

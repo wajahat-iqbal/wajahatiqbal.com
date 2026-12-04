@@ -1,6 +1,6 @@
 # Wajahat Iqbal
 
-> Wajahat Iqbal is a software engineer based in Rawalpindi, Pakistan. He is the Creators Lane Lead at LAAM Technologies (laam.com), building LAAM Creators (creators.laam.com) and previously worked at Markaz Technologies (YC W22) and Croem Pakistan. He builds backend, web and mobile software with Go, Python, TypeScript, Nuxt and Kotlin Multiplatform.
+> Wajahat Iqbal is a software engineer based in Rawalpindi, Pakistan. He is a software engineer and lane lead at LAAM Technologies (laam.com), and previously worked at Markaz Technologies (YC W22) and Croem Pakistan. He builds backend, web and mobile software with Go, Python, TypeScript, Nuxt and Kotlin Multiplatform.
 
 - Website: https://wajahatiqbal.com
 - LinkedIn: https://www.linkedin.com/in/wajahatiqbalwaji/

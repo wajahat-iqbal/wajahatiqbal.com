@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { site, intro, pipeline, proof, caseStudies, experience, stack, quotes, writing, beyond, education } from '~/data/profile'
 
-const title = `${site.name} | ${site.position} at ${site.company}`
-const description = `${site.name} is a software engineer in ${site.location} and ${site.position} at LAAM, building LAAM Creators. He owns software end to end, from system design and cloud to backend, web, mobile and deployment. Previously Markaz (YC W22).`
+const title = `${site.name} | ${site.role}, ${site.position} at ${site.company}`
+const description = `${site.name} is a software engineer and ${site.position.toLowerCase()} at LAAM, based in ${site.location}. He owns software end to end, from system design and cloud to backend, web, mobile and deployment. Previously Markaz (YC W22).`
 
 useHead({
   title,
