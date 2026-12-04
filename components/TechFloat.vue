@@ -8,7 +8,7 @@ const CONTENT_WIDTH = 980
 const MIN_GUTTER = 140
 const SLOTS_PER_SIDE = 4
 
-interface Slot { id: number, side: 'left' | 'right', logo: string, x: number, y: number, size: number, duration: number, delay: number, tilt: number }
+interface Slot { id: number, gen: number, side: 'left' | 'right', logo: string, x: number, y: number, size: number, duration: number, delay: number, tilt: number }
 
 const slots = ref<Slot[]>([])
 const enabled = ref(false)
@@ -38,18 +38,21 @@ function measure() {
   enabled.value = gutter >= MIN_GUTTER && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+// A finished logo is replaced by a brand-new element, so no animation is ever edited mid-flight
 function cycle(i: number) {
   const slot = slots.value[i]
   slot.logo = freshLogo(slots.value.map((s) => s.logo))
   place(slot, i)
-  slot.delay = 0
+  slot.delay = rand(0.3, 1.5)
+  slot.gen++
 }
 
 onMounted(() => {
   measure()
+  for (const l of logos) new Image().src = `/logos/${l}.svg`
   const list: Slot[] = []
   for (let i = 0; i < SLOTS_PER_SIDE * 2; i++) {
-    const slot: Slot = { id: i, side: i < SLOTS_PER_SIDE ? 'left' : 'right', logo: '', x: 0, y: 0, size: 36, duration: 12, delay: rand(0, 8), tilt: 0 }
+    const slot: Slot = { id: i, gen: 0, side: i < SLOTS_PER_SIDE ? 'left' : 'right', logo: '', x: 0, y: 0, size: 36, duration: 12, delay: rand(0, 8), tilt: 0 }
     slot.logo = freshLogo(list.map((s) => s.logo))
     place(slot, i)
     list.push(slot)
@@ -64,7 +67,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure))
   <div v-if="enabled" class="tech-float" aria-hidden="true">
     <img
       v-for="(s, i) in slots"
-      :key="s.id"
+      :key="`${s.id}-${s.gen}`"
       :src="`/logos/${s.logo}.svg`"
       alt=""
       class="tech-logo"
@@ -77,19 +80,19 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure))
         animationDelay: `${s.delay}s`,
         '--tilt': `${s.tilt}deg`,
       }"
-      @animationiteration="cycle(i)"
+      @animationend="cycle(i)"
     >
   </div>
 </template>
 
 <style scoped>
 .tech-float { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.tech-logo { position: absolute; opacity: 0; filter: saturate(.9); animation-name: drift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: both; }
+.tech-logo { position: absolute; opacity: 0; will-change: transform, opacity; backface-visibility: hidden; animation-name: drift; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: both; }
+/* Constant-speed drift; only opacity eases in and out */
 @keyframes drift {
-  0% { opacity: 0; transform: translateY(14px) rotate(calc(var(--tilt) * -1)) scale(.9); }
-  18% { opacity: .55; }
-  50% { transform: translateY(-10px) rotate(var(--tilt)) scale(1); }
-  82% { opacity: .55; }
-  100% { opacity: 0; transform: translateY(-24px) rotate(calc(var(--tilt) * -1)) scale(.95); }
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) rotate(calc(var(--tilt) * -1)); }
+  20% { opacity: .55; }
+  80% { opacity: .55; }
+  100% { opacity: 0; transform: translate3d(0, -28px, 0) rotate(var(--tilt)); }
 }
 </style>
