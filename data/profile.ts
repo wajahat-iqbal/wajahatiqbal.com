@@ -5,8 +5,8 @@ export const site = {
   company: 'LAAM',
   location: 'Rawalpindi, Pakistan',
   email: 'hello@wajahatiqbal.com',
-  // Set to '/portrait.jpg' once the photo is in public/
   portrait: '/portrait.jpg',
+  status: 'Available for select projects',
   links: {
     linkedin: 'https://www.linkedin.com/in/wajahatiqbalwaji/',
     github: 'https://github.com/wajahat-iqbal',
@@ -16,82 +16,104 @@ export const site = {
 
 export const intro = {
   tagline: 'Let’s make outcomes real.',
-  headline: {
-    before: 'I own software ',
-    emphasis: 'end to end',
-    after: ', from system design and cloud to backend, web, mobile and deployment, and I build it to scale and stay reliable.',
-  },
-  bio: [
-    'I’m a software engineer at LAAM, where I currently work on LAAM Creators (creators.laam.com). Before that I worked on Octane, the platform behind laam.com, and owned its content management system. In both, I take the work from system design through backend, web and mobile to running it in production.',
-    'Before LAAM, I spent two and a half years at Markaz (YC W22). I started on the mobile team that shipped the Markaz app with Kotlin Multiplatform, later featured by JetBrains, then moved to lead backend design as the platform grew. I care less about what looks good in a demo and more about what still holds up under real load, years later.',
+  lines: [
+    'I design, build and run backend systems that hold up in production, and the web and mobile apps on top of them.',
+    'Right now I’m a software engineer at LAAM, working on LAAM Creators. Before that: Octane at LAAM, Markaz (YC W22), and apps for the Government of Panama.',
   ],
 }
 
-export const pipeline = [
-  { step: 'System design', detail: 'Service boundaries, data models, how things fail' },
-  { step: 'Cloud', detail: 'GCP, AWS and Azure infrastructure' },
-  { step: 'Backend', detail: 'Go and Python microservices and APIs' },
-  { step: 'Data & search', detail: 'PostgreSQL, MongoDB, production Elasticsearch' },
-  { step: 'Web & mobile', detail: 'Nuxt SSR, Kotlin Multiplatform apps' },
-  { step: 'Deploy & monitor', detail: 'Shipping to production and watching it run' },
+// Months in production per company, oldest first (drives the uptime bars)
+export const uptime = [
+  { company: 'Croem', from: '2021-12', to: '2022-09' },
+  { company: 'Markaz', from: '2022-10', to: '2025-01' },
+  { company: 'LAAM', from: '2025-02', to: 'now' },
 ]
 
-export const proof = [
-  { label: 'Now', value: 'LAAM' },
-  { label: 'Previously', value: 'Markaz (YC W22)' },
-  { label: 'Featured by', value: 'JetBrains' },
-  { label: 'Experience', value: '5 years' },
-]
-
-export const caseStudies = [
+export const help = [
   {
-    company: 'Markaz',
-    title: 'Growing the platform without growing the bill',
-    body: 'As Markaz grew, the backend had to carry far more traffic without costs growing with it. I redesigned indexing and data access across core services, which let the platform serve 300% more users while lowering operational cost.',
-    result: '+300% capacity',
+    problem: 'Your backend slows down as you grow',
+    how: 'I find the hot paths, fix queries and indexes, and add preloading and caching where it matters.',
+    proof: 'Took core APIs at Markaz from over 1s to under 200 ms.',
   },
   {
-    company: 'Markaz',
-    title: 'Keeping core APIs responsive as load grew',
-    body: 'Response times were climbing as the catalogue grew. I reworked the critical paths with preloading strategies and query and database changes, so the APIs stayed responsive under load instead of degrading with scale.',
-    result: '>1s → <200ms',
+    problem: 'You need a platform built right from day one',
+    how: 'System design, Go or Python services, PostgreSQL and Elasticsearch, deployed on GCP or AWS, with monitoring.',
+    proof: 'Scaled user capacity at Markaz by 300% while lowering cost.',
   },
   {
-    company: 'LAAM',
-    title: 'Owning the CMS at the heart of Octane',
-    body: 'Octane is the platform behind laam.com, and its content management system decides what every shopper sees. I owned it end to end, from requirements and design to deployment and monitoring, alongside Go and Python microservices and the SSR and image pipeline that serve a high-traffic store.',
-    result: 'End-to-end ownership',
+    problem: 'Your online store is slow or ranks poorly',
+    how: 'Core Web Vitals work, server-side rendering, image pipelines and smaller bundles, usually in Nuxt or Vue.',
+    proof: 'Improved LCP, CLS and TTFB on laam.com.',
   },
   {
-    company: 'Markaz',
-    title: 'One codebase for Android and iOS',
-    body: 'I was part of the small mobile team that bet on Kotlin Multiplatform in 2022, before it was mainstream. Shared business logic across both platforms meant one source of truth and fewer platform-specific bugs, and JetBrains later featured the Markaz app as a case study.',
-    result: 'Featured by JetBrains',
+    problem: 'You want one app for Android and iOS',
+    how: 'Kotlin Multiplatform with shared business logic, so both apps behave the same and ship together.',
+    proof: 'Part of the team behind the Markaz app, featured by JetBrains.',
   },
 ]
 
-export const experience = [
-  { company: 'LAAM Technologies', role: 'Software Engineer', period: '2025 – now', note: 'LAAM Creators; previously the Octane platform and its CMS' },
-  { company: 'Markaz Technologies (YC W22)', role: 'Senior Software Engineer, Backend', period: '2023 – 2025', note: 'Led backend design, performance and mentoring' },
-  { company: 'Markaz Technologies (YC W22)', role: 'Software Engineer, Mobile', period: '2022 – 2023', note: 'Kotlin Multiplatform app for Android and iOS' },
-  { company: 'Croem Pakistan', role: 'Software Developer', period: '2021 – 2022', note: 'Mi-Wallet and traffic-ticket payment apps for the Government of Panama' },
+export const postmortems = [
+  {
+    id: 'PM-01',
+    title: 'Core APIs took over a second to respond',
+    where: 'Markaz',
+    impact: 'The app felt slow, and it got worse as the catalogue grew.',
+    cause: 'Hot paths did too much work on every request.',
+    fix: 'Preloaded what could be preloaded, reworked the heaviest queries and fixed indexing.',
+    outcome: 'Responses under 200 ms.',
+  },
+  {
+    id: 'PM-02',
+    title: 'More users meant a bigger bill',
+    where: 'Markaz',
+    impact: 'Infrastructure cost was growing with traffic.',
+    cause: 'Data access and indexes weren’t designed for the load the business was heading to.',
+    fix: 'Redesigned indexing and applied system-design changes across core services.',
+    outcome: 'User capacity up 300%, operational cost down.',
+  },
+  {
+    id: 'PM-03',
+    title: 'Two platforms, one small team',
+    where: 'Markaz',
+    impact: 'Building Android and iOS separately would have doubled the work.',
+    cause: 'No shared code between the two apps.',
+    fix: 'Moved business logic into a shared Kotlin Multiplatform module, back in 2022.',
+    outcome: 'One source of truth. JetBrains later featured the app as a case study.',
+  },
+  {
+    id: 'PM-04',
+    title: 'A high-traffic store that loaded too slowly',
+    where: 'LAAM',
+    impact: 'Slow pages cost conversions and search ranking on laam.com.',
+    cause: 'Heavy images, large bundles and slow server rendering.',
+    fix: 'Built an image pipeline (resizing, CDN, modern formats), cut bundle size and sped up SSR.',
+    outcome: 'Better LCP, CLS and TTFB across the storefront.',
+  },
+]
+
+export const changelog = [
+  { version: 'v4', period: '2025 – now', title: 'Software Engineer, LAAM Technologies', notes: ['Working on LAAM Creators', 'Owned the CMS of Octane, the platform behind laam.com', 'Storefront performance and image delivery'] },
+  { version: 'v3', period: '2023 – 2025', title: 'Senior Software Engineer, Backend, Markaz (YC W22)', notes: ['Led backend design and performance', 'Automated content systems: 50% less manual work', 'Mentored junior engineers'] },
+  { version: 'v2', period: '2022 – 2023', title: 'Software Engineer, Mobile, Markaz (YC W22)', notes: ['Kotlin Multiplatform app for Android and iOS'] },
+  { version: 'v1', period: '2021 – 2022', title: 'Software Developer, Croem Pakistan', notes: ['Mi-Wallet microfinance app and traffic-ticket payments for the Government of Panama'] },
+  { version: 'v0', period: '2017 – 2021', title: 'BS Computer Science, HITEC University', notes: ['Co-founded MoboTech and started HiGeeks, student societies for mobile, web and game dev'] },
 ]
 
 export const stack = [
   'Go', 'Python', 'TypeScript', 'Nuxt', 'Vue', 'Node.js', 'Kotlin', 'Kotlin Multiplatform',
-  'PostgreSQL', 'Elasticsearch', 'GCP', 'AWS', 'Azure', 'Microservices', 'Web performance',
+  'PostgreSQL', 'MongoDB', 'Elasticsearch', 'GCP', 'AWS', 'Azure', 'System design',
 ]
 
 export const quotes = [
   {
-    text: 'His insights into system readiness and performance optimization were instrumental in helping us scale the platform effectively. He consistently demonstrated ownership, particularly of Octane’s Content Management System.',
+    text: 'His insights into system readiness and performance optimization were instrumental in helping us scale the platform effectively.',
     name: 'Mahnoor Zaheer',
-    role: 'Backend Engineer, worked with Wajahat at LAAM',
+    role: 'Backend Engineer, LAAM',
   },
   {
-    text: 'One of the most diligent and hardworking developers I’ve met. His code is never a quick fix; rather he builds scalable, long-term solutions.',
+    text: 'His code is never a quick fix; rather he builds scalable, long-term solutions.',
     name: 'Ayesha Dar',
-    role: 'Product Design Engineer, worked with Wajahat at Markaz',
+    role: 'Product Design Engineer, Markaz',
   },
 ]
 
@@ -102,10 +124,6 @@ export const writing = [
   { title: 'Injecting Repository in ViewModel using Hilt', where: 'Medium', date: 'Apr 2022', url: 'https://medium.com/@wajahatiqbalwaji/injecting-repository-in-viewmodel-using-hilt-5a227d772fd4' },
 ]
 
-export const beyond = [
-  { title: 'How I started', body: 'I got into programming out of curiosity about hacking: wanting to know how systems work and how they break. I still design that way, by asking how something will fail before it ships.' },
-  { title: 'Teaching others', body: 'At HITEC University, where I studied computer science, I co-founded MoboTech and started HiGeeks, student societies that ran workshops and competitions in mobile, web and game development.' },
-  { title: 'Off the keyboard', body: 'Basketball, since my university days, is still how I switch off.' },
-]
+export const offDuty = 'Got into programming trying to hack things. Still curious how systems break. Plays basketball. Speaks English, Urdu and some Pashto.'
 
 export const education = { school: 'HITEC University', degree: 'BS Computer Science', period: '2017 – 2021' }
