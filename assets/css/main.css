@@ -100,3 +100,20 @@ a { color: inherit; text-decoration: none; }
   .track { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+.blog-head { padding: clamp(48px, 10vh, 110px) 0 40px; }
+.blog-title, .post-title { font-size: clamp(48px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 700; margin: 16px 0 24px; }
+.post { max-width: 760px; padding: clamp(40px, 8vh, 90px) 0 100px; }
+.post-title { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; }
+.back:hover { color: var(--accent); }
+.prose { margin-top: 48px; color: #dcd9d1; }
+.prose > * + * { margin-top: 1.2em; }
+.prose h2 { font-size: 30px; letter-spacing: -0.02em; color: var(--ink); margin-top: 2em; }
+.prose h3 { font-size: 22px; color: var(--ink); margin-top: 1.6em; }
+.prose a { color: var(--accent); border-bottom: 1px solid currentColor; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.4em; }
+.prose code { font-family: var(--mono); font-size: 0.88em; background: #1a1a20; padding: 2px 6px; border-radius: 6px; }
+.prose pre { background: #15151a; border: 1px solid var(--line); border-radius: 14px; padding: 20px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { border-left: 3px solid var(--accent); padding-left: 20px; color: var(--muted); }
