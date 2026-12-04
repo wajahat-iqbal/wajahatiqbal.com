@@ -6,7 +6,7 @@ const route = useRoute()
 const post = posts.find((p) => p.slug === route.params.slug)
 if (!post) throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 
-const url = `${site.url}/blog/${post.slug}`
+const url = `${site.url}/blog/${post.slug}/`
 useHead({
   title: `${post.title} | ${site.name}`,
   link: [{ rel: 'canonical', href: url }],

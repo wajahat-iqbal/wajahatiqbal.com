@@ -40,6 +40,7 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
       <div class="hero-text">
         <p class="kicker">{{ site.role }} at {{ site.company }} · {{ site.location }}</p>
         <h1 class="name">{{ site.name }}</h1>
+        <p class="tagline">{{ intro.tagline }}</p>
         <p class="headline">{{ intro.headline.before }}<em>{{ intro.headline.emphasis }}</em>{{ intro.headline.after }}</p>
         <div class="bio">
           <p v-for="p in intro.bio" :key="p">{{ p }}</p>

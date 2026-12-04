@@ -5,8 +5,8 @@ import { posts, formatDate } from '~/utils/posts'
 const title = `Writing | ${site.name}`
 const description = `Articles by ${site.name} on backend engineering, web performance, Elasticsearch and Kotlin.`
 
-useHead({ title, link: [{ rel: 'canonical', href: `${site.url}/blog` }] })
-useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/blog`, ogType: 'website' })
+useHead({ title, link: [{ rel: 'canonical', href: `${site.url}/blog/` }] })
+useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/blog/`, ogType: 'website' })
 </script>
 
 <template>

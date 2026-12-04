@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   hooks: {
     'nitro:build:public-assets'(nitro) {
       const paths = ['/', '/blog', ...blogSlugs().map((s) => `/blog/${s}`)]
-      const urls = paths.map((p) => `  <url><loc>${siteUrl}${p === '/' ? '/' : p}</loc></url>`).join('\n')
+      const urls = paths.map((p) => `  <url><loc>${siteUrl}${p === '/' ? '/' : `${p}/`}</loc></url>`).join('\n')
       writeFileSync(
         join(nitro.options.output.publicDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

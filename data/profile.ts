@@ -15,6 +15,7 @@ export const site = {
 }
 
 export const intro = {
+  tagline: 'Let’s make outcomes real.',
   headline: {
     before: 'I own software ',
     emphasis: 'end to end',
