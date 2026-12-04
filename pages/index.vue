@@ -29,7 +29,7 @@ useHead({
   }],
 })
 
-useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/`, ogType: 'profile', twitterCard: 'summary' })
+useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/`, ogType: 'profile', ogImage: `${site.url}/og.png`, ogImageWidth: 1200, ogImageHeight: 630, ogImageAlt: `${site.name}, ${site.role}`, twitterCard: 'summary_large_image', twitterImage: `${site.url}/og.png` })
 
 const initials = site.name.split(' ').map((w) => w[0]).join('')
 </script>
@@ -51,7 +51,7 @@ const initials = site.name.split(' ').map((w) => w[0]).join('')
         </div>
       </div>
       <figure class="portrait">
-        <img v-if="site.portrait" :src="site.portrait" :alt="`Portrait of ${site.name}`" width="520" height="640">
+        <img v-if="site.portrait" :src="site.portrait" :alt="`Portrait of ${site.name}`" width="460" height="460">
         <div v-else class="monogram" aria-hidden="true">{{ initials }}</div>
       </figure>
     </section>

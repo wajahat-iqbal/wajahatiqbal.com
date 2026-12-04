@@ -6,7 +6,7 @@ export const site = {
   location: 'Rawalpindi, Pakistan',
   email: 'hello@wajahatiqbal.com',
   // Set to '/portrait.jpg' once the photo is in public/
-  portrait: '',
+  portrait: '/portrait.jpg',
   links: {
     linkedin: 'https://www.linkedin.com/in/wajahatiqbalwaji/',
     github: 'https://github.com/wajahat-iqbal',
